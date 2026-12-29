@@ -127,8 +127,10 @@ test('visit', async function (t) {
     })
 
     /**
+     * Record entering a node.
+     *
      * @param {Node} node
-     *   Node.
+     *   Node being entered.
      * @returns {undefined}
      *   Nothing.
      */
@@ -137,8 +139,10 @@ test('visit', async function (t) {
     }
 
     /**
+     * Record exiting a node.
+     *
      * @param {Node} node
-     *   Node.
+     *   Node being exited.
      * @returns {undefined}
      *   Nothing.
      */
