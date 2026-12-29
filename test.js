@@ -109,6 +109,51 @@ test('visit', async function (t) {
     )
   })
 
+  await t.test('should only read `enter` and `exit` once', async function () {
+    let enterReads = 0
+    let exitReads = 0
+    /** @type {Array<string>} */
+    const events = []
+
+    visit(mini, {
+      get enter() {
+        enterReads++
+        return enter
+      },
+      get exit() {
+        exitReads++
+        return exit
+      }
+    })
+
+    /**
+     * @param {Node} node
+     *   Node.
+     * @returns {undefined}
+     *   Nothing.
+     */
+    function enter(node) {
+      events.push('+' + node.type)
+    }
+
+    /**
+     * @param {Node} node
+     *   Node.
+     * @returns {undefined}
+     *   Nothing.
+     */
+    function exit(node) {
+      events.push('-' + node.type)
+    }
+
+    assert.equal(enterReads, 1)
+    assert.equal(exitReads, 1)
+    assert.equal(
+      events.join(' '),
+      '+root +paragraph +emphasis +text -text -emphasis +text -text -paragraph -root'
+    )
+  })
+
   await t.test('should support only `exit`', async function () {
     /** @type {Array<string>} */
     const events = []
